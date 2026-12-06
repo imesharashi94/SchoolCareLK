@@ -1,12 +1,12 @@
-.officer-modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(24,11,13,.75);backdrop-filter:blur(10px)}
-.officer-modal-card{width:min(100%,520px);max-height:90vh;overflow-y:auto;border:1px solid var(--line);border-radius:24px;background:var(--panel);box-shadow:0 24px 70px rgba(0,0,0,0.6);padding:24px;color:var(--text)}
+.officer-modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(4,42,43,.38);backdrop-filter:blur(10px)}
+.officer-modal-card{width:min(100%,520px);max-height:90vh;overflow-y:auto;border:1px solid var(--line);border-radius:24px;background:var(--panel);box-shadow:0 24px 70px rgba(4,42,43,0.16);padding:24px;color:var(--text)}
 .officer-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
 .officer-badge{display:inline-block;font-size:10px;letter-spacing:.14em;font-weight:900;color:var(--accent);background:var(--card);border:1px solid var(--accent);border-radius:99px;padding:5px 10px;margin-bottom:6px}
 .officer-modal-head h2{margin:0;font-size:21px;font-weight:900}
 .officer-close-btn{width:36px;height:36px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--accent);font-size:16px;font-weight:800;flex-shrink:0}
 .officer-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
 .officer-tab{padding:11px 12px;border-radius:13px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-weight:800;font-size:13px;transition:.2s}
-.officer-tab.active{background:var(--brand);border-color:var(--accent);color:var(--text)}
+.officer-tab.active{background:var(--brand);border-color:var(--accent);color:var(--on-brand)}
 .officer-form{display:grid;gap:12px}
 .officer-form label{display:grid;gap:6px;font-size:12px;font-weight:800;color:var(--text)}
 .officer-form input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);outline-color:var(--accent)}
@@ -30,7 +30,7 @@
 .officer-official-tag{display:inline-block;font-size:10px;letter-spacing:.12em;font-weight:900;color:var(--accent);margin-bottom:4px}
 .officer-toolbar-actions{display:flex;flex-wrap:wrap;gap:8px}
 .officer-action-btn{padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:12px;font-weight:800}
-.officer-action-btn.pdf{border-color:var(--line);background:var(--brand);color:var(--text)}
+.officer-action-btn.pdf{border-color:var(--line);background:var(--brand);color:var(--on-brand)}
 .officer-record-card{padding:13px 15px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:grid;gap:8px}
 .officer-record-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
 .officer-record-meta{font-size:12px;color:var(--text);line-height:1.6}
@@ -46,13 +46,13 @@
 
 
 
-/* Official Health Officer Interface - shared school crest palette */
+/* Official Health Officer Interface - shared aqua palette */
 .officer-modal-card.official-wide {
   width: min(100%, 880px);
   background: var(--panel);
   color: var(--text);
   border: 1px solid var(--line);
-  box-shadow: 0 24px 70px rgba(0,0,0,0.55);
+  box-shadow: 0 24px 70px rgba(4,42,43,0.16);
 }
 .officer-modal-card.official-wide .officer-modal-head {
   padding-bottom: 14px;
@@ -110,7 +110,7 @@
 }
 .officer-modal-card.official-wide .officer-action-btn.pdf {
   background: var(--brand);
-  color: var(--text);
+  color:var(--on-brand);
   border-color: var(--line);
 }
 .officer-modal-card.official-wide .officer-logout-btn {
@@ -143,7 +143,7 @@
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 13px 15px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  box-shadow: 0 2px 6px rgba(4,42,43,0.10);
 }
 .officer-modal-card.official-wide .officer-record-top strong {
   color: var(--text);

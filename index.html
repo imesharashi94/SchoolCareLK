@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#180B0D">
+  <meta name="theme-color" content="#85D4C3">
+  <link rel="icon" type="image/svg+xml" href="assets/schoolcare-mark.svg">
   <title>SchoolCare LK | Kids Health Companion</title>
 
   <!-- Modular CSS Files -->
@@ -16,7 +17,7 @@
 <body>
 
   <!-- 1. Loading Screen -->
-<section id="loadingScreen" class="loading-screen"><div class="stars"></div><div class="loader-card"><div class="loader-logo"><span>✚</span></div><div class="brandline">SCHOOLCARE <b>LK</b></div><p class="loader-sub" data-i="loadingTag">පුංචි යාළුවන්ට සෞඛ්‍ය සතුටින්</p><div class="loader-bar"><div id="loadingProgress"></div></div><div class="loader-bottom"><span id="loadingText" data-i="loading">සූදානම් වෙමින්...</span><b id="loadingPercent">0%</b></div><div class="loader-foot">A FRIENDLY HEALTH SPACE FOR KIDS</div></div></section>
+<section id="loadingScreen" class="loading-screen"><div class="stars"></div><div class="loader-card"><div class="loader-logo" aria-hidden="true"><img src="assets/schoolcare-mark.svg" width="90" height="90" alt=""></div><div class="brandline">SCHOOLCARE <b>LK</b></div><p class="loader-sub" data-i="loadingTag">පුංචි යාළුවන්ට සෞඛ්‍ය සතුටින්</p><div class="loader-bar"><div id="loadingProgress"></div></div><div class="loader-bottom"><span id="loadingText" data-i="loading">සූදානම් වෙමින්...</span><b id="loadingPercent">0%</b></div><div class="loader-foot">A FRIENDLY HEALTH SPACE FOR KIDS</div></div></section>
 
   <script src="js/loader.js"></script>
 
@@ -24,7 +25,7 @@
 <section id="languageScreen" class="screen language-screen hidden">
   <div class="shell language-shell">
     <div class="lang-ambient-glow"></div>
-    <div class="top-brand"><span class="brand-mark">✚</span><div><strong>SchoolCare <em>LK</em></strong><small>YOUR HEALTH, YOUR FRIENDS</small></div></div>
+    <div class="top-brand"><span class="brand-mark" aria-hidden="true"><img src="assets/schoolcare-mark.svg" width="48" height="48" alt=""></span><div><strong>SchoolCare <em>LK</em></strong><small>YOUR HEALTH, YOUR FRIENDS</small></div></div>
     <div class="eyebrow">STEP 01 · LANGUAGE</div>
     <h1 data-i="chooseLang">Choose your language</h1>
     <p class="muted" data-i="langHint">ඔබට පහසු භාෂාව තෝරන්න. ඉදිරියේදී සියල්ල ඒ භාෂාවෙන් පෙන්වනු ඇත.</p>
@@ -77,7 +78,7 @@
     <span class="portal-orb orb-emerald"></span>
   </div>
   <div class="shell portal-shell">
-    <div class="top-brand"><span class="brand-mark">✚</span><div><strong>SchoolCare <em>LK</em></strong><small>YOUR HEALTH, YOUR FRIENDS</small></div></div>
+    <div class="top-brand"><span class="brand-mark" aria-hidden="true"><img src="assets/schoolcare-mark.svg" width="48" height="48" alt=""></span><div><strong>SchoolCare <em>LK</em></strong><small>YOUR HEALTH, YOUR FRIENDS</small></div></div>
     <div class="eyebrow" data-i="stepPortal">STEP 02 · CHOOSE YOUR PORTAL</div>
     <h1 data-i="portalTitle">ඔබ පිවිසෙන්නේ කුමන අංශයෙන්ද?</h1>
     <p class="muted" data-i="portalHint">ඔබට අදාළ Portal කාඩ්පත තෝරා Login හෝ Register වෙන්න.</p>
@@ -137,7 +138,7 @@
   <!-- 3. Student Register & Login Screen (Admission No. & Password required in both) -->
 <section id="loginScreen" class="screen welcome-screen hidden">
   <div class="shell welcome-card">
-    <div class="top-brand"><span class="brand-mark">✚</span><div><strong>SchoolCare <em>LK</em></strong><small>YOUR HEALTH, YOUR FRIENDS</small></div></div>
+    <div class="top-brand"><span class="brand-mark" aria-hidden="true"><img src="assets/schoolcare-mark.svg" width="48" height="48" alt=""></span><div><strong>SchoolCare <em>LK</em></strong><small>YOUR HEALTH, YOUR FRIENDS</small></div></div>
     <div class="eyebrow" data-i="stepWelcome">STEP 02 · STUDENT REGISTER &amp; LOGIN</div>
     <h1 data-i="welcomeTitle">අපි ඔයාව හඳුනාගමු 👋</h1>
     <p class="muted" data-i="welcomeIntro">අලුතින් Register වෙන්න හෝ PHI ගේ Reply බලන්න Login වෙන්න (පාසල් ඇතුළත් වීමේ අංකය සහ Password අනිවාර්යයි).</p>
@@ -179,13 +180,13 @@
 
 
   <!-- 4. Welcome Screen (Shown after Student Register) -->
-<section id="welcomeScreen" class="screen welcome-screen hidden"><div class="shell welcome-card"><button class="kid-back" type="button" data-chat-home data-i="kidHome">Home</button><div class="top-brand"><span class="brand-mark">✚</span><div><strong>SchoolCare <em>LK</em></strong><small>YOUR HEALTH, YOUR FRIENDS</small></div></div><div class="kid-welcome-buddy" data-care-buddy></div><div class="eyebrow" data-i="stepHello">STEP 03 · LET'S TALK</div><h1 class="welcome-title"><span data-i="hi">Hi</span>, <span id="welcomeName">friend</span>! 👋</h1><p class="welcome-text" data-i="welcomeTalk">අපි Sutin සහ Matin. ඔයාගේ සෞඛ්‍යය ගැන පුංචි කතාබහක් කරමු.</p><div class="info-panel"><span>✦</span><p data-i="welcomeNote">අපි ප්‍රශ්න එකින් එක අහන්නම්. ඔයාට පහසු විදිහට උත්තර දෙන්න.</p></div><button id="continueWelcome" class="primary-btn"><span data-i="letsTalk">කතා කරමු</span><b>→</b></button></div></section>
+<section id="welcomeScreen" class="screen welcome-screen hidden"><div class="shell welcome-card"><button class="kid-back" type="button" data-chat-home data-i="kidHome">Home</button><div class="top-brand"><span class="brand-mark" aria-hidden="true"><img src="assets/schoolcare-mark.svg" width="48" height="48" alt=""></span><div><strong>SchoolCare <em>LK</em></strong><small>YOUR HEALTH, YOUR FRIENDS</small></div></div><div class="kid-welcome-buddy" data-care-buddy></div><div class="eyebrow" data-i="stepHello">STEP 03 · LET'S TALK</div><h1 class="welcome-title"><span data-i="hi">Hi</span>, <span id="welcomeName">friend</span>! 👋</h1><p class="welcome-text" data-i="welcomeTalk">අපි Sutin සහ Matin. ඔයාගේ සෞඛ්‍යය ගැන පුංචි කතාබහක් කරමු.</p><div class="info-panel"><span>✦</span><p data-i="welcomeNote">අපි ප්‍රශ්න එකින් එක අහන්නම්. ඔයාට පහසු විදිහට උත්තර දෙන්න.</p></div><button id="continueWelcome" class="primary-btn"><span data-i="letsTalk">කතා කරමු</span><b>→</b></button></div></section>
 
 
   <!-- 5. Guided chat with animated helper -->
 <section id="chatScreen" class="chat-screen hidden">
   <header class="chat-header">
-    <div class="top-brand"><span class="brand-mark">✚</span><div><strong>SchoolCare <em>LK</em></strong><small id="chatCharacter" data-i="kidGuide">SchoolCare යාළුවා</small></div></div>
+    <div class="top-brand"><span class="brand-mark" aria-hidden="true"><img src="assets/schoolcare-mark.svg" width="48" height="48" alt=""></span><div><strong>SchoolCare <em>LK</em></strong><small id="chatCharacter" data-i="kidGuide">SchoolCare යාළුවා</small></div></div>
     <div class="header-actions"><button id="chatDashboardBtn" class="header-cards-btn" type="button" data-i="home">මුල් පිටුව</button><button id="headerCardsBtn" class="header-cards-btn" type="button"><span data-i="goToCardsShort">Cards වෙත යන්න</span> ↗</button><button id="restartBtn" class="header-cards-btn" type="button" data-i="kidHome">Home</button></div>
   </header>
 
@@ -227,7 +228,7 @@
   <!-- 6. Health Categories Screen -->
 <section id="categoryScreen" class="screen cards-screen hidden"><div class="shell category-shell">
   <button class="kid-back" type="button" data-chat-home data-i="kidHome">Home</button>
-  <div class="top-brand"><span class="brand-mark">✚</span><div><strong>SchoolCare <em>LK</em></strong><small data-i="kidGuide">SchoolCare guide</small></div></div>
+  <div class="top-brand"><span class="brand-mark" aria-hidden="true"><img src="assets/schoolcare-mark.svg" width="48" height="48" alt=""></span><div><strong>SchoolCare <em>LK</em></strong><small data-i="kidGuide">SchoolCare guide</small></div></div>
   <h1 data-i="chooseTopic">සෞඛ්‍ය ගැටලුව තෝරන්න</h1><p class="muted" data-i="categorySub"></p>
   <form id="chatTopicForm" class="kid-topic-form"><label for="chatCategorySelect" data-i="category">Category</label><select id="chatCategorySelect" required></select><button class="primary-btn" type="submit" data-i="continue">Continue</button></form>
   <div class="safety-note"><b data-i="safetyTitle">වැදගත්</b><span data-i="safety"></span></div>
@@ -241,7 +242,7 @@
   <!-- 8. Student Reply Screen (Shown ONLY when Student Logs In — displays ONLY PHI replies for this student) -->
 <section id="studentReplyScreen" class="screen reply-screen hidden">
   <div class="shell reply-card">
-    <div class="top-brand"><span class="brand-mark">✚</span><div><strong>SchoolCare <em>LK</em></strong><small>PHI STUDENT REPLY</small></div></div>
+    <div class="top-brand"><span class="brand-mark" aria-hidden="true"><img src="assets/schoolcare-mark.svg" width="48" height="48" alt=""></span><div><strong>SchoolCare <em>LK</em></strong><small>PHI STUDENT REPLY</small></div></div>
     <div class="reply-header-row">
       <div>
         <div class="eyebrow">PHI REPLY INBOX</div>
@@ -295,7 +296,7 @@
 
 
 <section id="workspaceScreen" class="hidden">
- <header class="sc-header"><div class="sc-brand"><strong>SchoolCare <span class="brand-lk">LK</span></strong><small data-i="schoolWellbeing">පාසල් සෞඛ්‍ය හා යහපැවැත්ම</small></div>
+ <header class="sc-header"><div class="sc-brand"><img src="assets/schoolcare-mark.svg" width="44" height="44" alt=""><div><strong>SchoolCare <span class="brand-lk">LK</span></strong><small data-i="schoolWellbeing">පාසල් සෞඛ්‍ය හා යහපැවැත්ම</small></div></div>
  <div class="sc-header-actions"><div class="sc-identity"><strong id="workspaceName"></strong><span id="workspaceRole"></span></div><button id="workspaceNotifications" type="button"></button><span id="notificationCount" class="sc-badge" aria-live="polite">0</span><button id="workspaceLanguage" type="button"></button><button id="workspaceLogout" type="button"></button></div></header>
  <div class="sc-layout"><nav id="workspaceNav" class="sc-nav" aria-label="SchoolCare"></nav><main class="sc-main"><div id="workspaceAlert" class="sc-alert" role="alert" hidden></div><div id="workspaceContent"></div></main></div>
 </section>
@@ -317,6 +318,7 @@
   <script src="js/student-dashboard.js"></script>
   <script src="js/workspace.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/playful-interactions.js"></script>
 </body>
 </html>
 
