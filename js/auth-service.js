@@ -38,7 +38,7 @@ const SchoolCare = (() => {
   async function refresh(version){const user=auth.currentUser;const next=await api('profile');if(!user||auth.currentUser!==user||next.uid!==user.uid||(version!==undefined&&sessionVersion!==version))throw {code:'unauthenticated'};profile=next;hydrate();notify();return profile;}
   function hydrate(){if(profile?.role==='student')child={...child,name:profile.name,admissionNo:profile.admissionNo||'',schoolId:profile.schoolId,grade:profile.grade||'',phone:profile.phone||'',gramaSeva:profile.gramaSeva||''};}
   function notify(){listeners.forEach(fn=>fn(profile));}
-  async function signOut(){sessionVersion++;window.__schoolCareCancelStudentAuth?.();stopVoice();profile=null;profileUnsubscribe?.();notificationUnsubscribe?.();child={name:'',admissionNo:'',school:'',answers:{}};latestOfficerRecords=[];document.querySelectorAll('input[type=password]').forEach(x=>x.value='');$('workspaceContent')?.replaceChildren();$('studentReplyList')?.replaceChildren();$('healthOfficerModal')?.classList.add('hidden');if(auth)await authApi.signOut(auth);show('loginScreen');notify();}
+  async function signOut(message=''){sessionVersion++;window.__schoolCareCancelStudentAuth?.();stopVoice();profile=null;profileUnsubscribe?.();notificationUnsubscribe?.();child={name:'',admissionNo:'',school:'',answers:{}};latestOfficerRecords=[];document.querySelectorAll('input[type=password]').forEach(x=>x.value='');$('workspaceContent')?.replaceChildren();$('studentReplyList')?.replaceChildren();$('healthOfficerModal')?.classList.add('hidden');if(auth)await authApi.signOut(auth);if(auth?.currentUser)return;show('loginScreen');notify();if(message)showStudentError(message);}
   async function reset(email){if(!email||email.endsWith('@schoolcare.invalid')||!email.includes('@'))throw {code:'failed-precondition'};await authApi.sendPasswordResetEmail(auth,email);}
   async function loadPublic(){publicData=await api('publicInfo');hydrate();return publicData;}
   function onChange(fn){listeners.add(fn);return()=>listeners.delete(fn);}
@@ -60,7 +60,7 @@ const SchoolCare = (() => {
           if(!current())return;
           if(!snap.exists()||!snap.data().active){signOut();return;}
           profile={uid:user.uid,...snap.data()};hydrate();notify();
-        },()=>{if(current())signOut();});
+        },err=>{if(current())return signOut(t(err?.code==='permission-denied'?'errorProfileAccess':'errorService'));});
       }catch(err){if(current()){profile=null;showStudentError(error(err));show('loginScreen');}}
     });
     loadPublic().catch(()=>{});

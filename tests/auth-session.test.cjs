@@ -35,6 +35,19 @@ test('a pending profile lookup cannot restore a session after sign-out starts',a
  const signingOut=h.context.service.signOut();await h.finish(session,'student');assert.equal(h.context.service.profile,null);
  logout.resolve();await signingOut;assert.deepEqual(h.errors,[]);
 });
+test('a denied profile listener ends the session and explains the login redirect',async()=>{
+ const h=await harness();await h.finish(await h.start('student'),'student');
+ await h.snapshots[0].error({code:'permission-denied'});
+ assert.equal(h.signOuts,1);assert.equal(h.auth.currentUser,null);assert.equal(h.context.service.profile,null);
+ assert.deepEqual(h.screens,['loginScreen']);assert.deepEqual(h.errors,['errorProfileAccess']);
+});
+test('delayed sign-out cannot redirect or show an old error over a new login',async()=>{
+ const h=await harness();await h.finish(await h.start('student'),'student');const logout=deferred();
+ h.context.authApi.signOut=()=>{h.auth.currentUser=null;return logout.promise;};
+ const signingOut=h.snapshots[0].error({code:'permission-denied'});
+ await h.finish(await h.start('admin'),'admin');logout.resolve();await signingOut;
+ assert.equal(h.context.service.profile.uid,'admin');assert.deepEqual(h.screens,[]);assert.deepEqual(h.errors,[]);
+});
 test('an unfinished registration cannot alter a newer login form after logout',async()=>{
  const registration=deferred(),login=deferred(),errors=[],opened=[];
  const fields={loginContinue:{disabled:false},childAdmission:{value:'TEST'},childPassword:{value:'test-password'},childName:{value:'TEST Student'},childGrade:{value:'8'},studentEmail:{value:'',checkValidity:()=>true},childPhone:{value:''},childGrama:{value:''}};

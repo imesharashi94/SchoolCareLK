@@ -1,5 +1,9 @@
 // Extend the student's existing dictionaries and t()/setLang() mechanism.
 const workspaceText = [
+  ['errorProfileAccess',
+   'We could not access your account profile. Please contact your school administrator.',
+   'ඔබේ ගිණුමේ තොරතුරු වෙත ප්‍රවේශ වීමට නොහැකි වුණා. කරුණාකර පාසල් පරිපාලක අමතන්න.',
+   'உங்கள் கணக்கு விவரங்களை அணுக முடியவில்லை. உங்கள் பாடசாலை நிர்வாகியைத் தொடர்புகொள்ளவும்.'],
   ['wellbeingApprovalHelp',
    'Authorise this health officer to receive emotional-wellbeing requests. Saving an active approved officer enables student requests and automatically assigns the first available recipient. You can change the recipient under Receiving officers.',
    'මානසික යහපැවැත්ම පිළිබඳ ඉල්ලීම් ලබා ගැනීමට මෙම සෞඛ්‍ය නිලධාරියාට අවසර දෙන්න. අනුමත සක්‍රිය නිලධාරියෙකු සුරැකූ විට ශිෂ්‍ය ඉල්ලීම් සක්‍රිය වන අතර පළමු සුදුසු නිලධාරියා ස්වයංක්‍රීයව පැවරේ. ඉල්ලීම් ලබන නිලධාරීන් පිටුවෙන් එය වෙනස් කළ හැකිය.',
