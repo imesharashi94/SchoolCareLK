@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "demo-schoolcarelk",
+    "production": "schoolhelthlk-fc5c4"
+  }
+}

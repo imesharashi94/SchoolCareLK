@@ -1,0 +1,40 @@
+<!-- Reference fragment mirrored from index.html; not loaded at runtime. -->
+<section id="chatScreen" class="chat-screen hidden">
+  <header class="chat-header">
+    <div class="top-brand"><span class="brand-mark">✚</span><div><strong>SchoolCare <em>LK</em></strong><small id="chatCharacter" data-i="kidGuide">SchoolCare යාළුවා</small></div></div>
+    <div class="header-actions"><button id="chatDashboardBtn" class="header-cards-btn" type="button" data-i="home">මුල් පිටුව</button><button id="headerCardsBtn" class="header-cards-btn" type="button"><span data-i="goToCardsShort">Cards වෙත යන්න</span> ↗</button><button id="restartBtn" class="header-cards-btn" type="button" data-i="kidHome">Home</button></div>
+  </header>
+
+  <div class="progress-wrap">
+    <div class="progress-label"><span data-i="progress">Conversation progress</span><b id="progressLabel">0%</b></div>
+    <div class="progress-track" role="progressbar" aria-label="Conversation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="chatProgress"></div></div>
+  </div>
+
+  <div class="chat-body-layout">
+    <!-- Animated SchoolCare companion -->
+    <div id="ladyDoctorStage" class="lady-doctor-stage" aria-live="polite">
+      <div id="ladyDoctorAvatar" class="lady-doctor-avatar" data-care-buddy></div>
+
+      <div class="lady-doctor-info">
+        <div class="lady-doctor-top">
+          <strong id="ladyDoctorName" data-i="kidGuide">SchoolCare යාළුවා</strong>
+          <span id="ladyDoctorStatus" class="lady-doctor-status">සවන් දෙමින් සිටී</span>
+        </div>
+        <p id="ladyDoctorCaption" class="lady-doctor-caption">ආයුබෝවන්! ඔයාගේ ගැටලුව ගැන මම සවන් දෙන්නම්.</p>
+        <div class="lady-doctor-controls">
+          <button id="toggleVoiceBtn" class="doc-mini-btn active" type="button" aria-pressed="true">🔊 Sinhala Voice: ON</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Side Chat Messages -->
+    <div class="chat-conversation-col">
+      <main id="chatMessages" class="chat-messages" aria-live="polite" aria-atomic="true"></main>
+      <div id="answerArea" class="answer-area"></div>
+    </div>
+  </div>
+
+  <div id="voiceNotice" class="voice-notice hidden" role="status"></div>
+  <details class="kid-chat-note"><summary data-i="safetyTitle">Important</summary><p data-i="chatSafety"></p></details>
+  <footer class="chat-footer"><span>✦</span><span data-i="footerEncourage">ඔයාගේ උත්තර වැදගත්.</span></footer>
+</section>

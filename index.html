@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="si">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#180B0D">
+  <title>SchoolCare LK | Kids Health Companion</title>
+
+  <!-- Modular CSS Files -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/doctor.css">
+  <link rel="stylesheet" href="css/officer.css">
+  <link rel="stylesheet" href="css/workspace.css">
+  <link rel="stylesheet" href="css/student.css">
+</head>
+<body>
+
+  <!-- 1. Loading Screen -->
+<section id="loadingScreen" class="loading-screen"><div class="stars"></div><div class="loader-card"><div class="loader-logo"><span>✚</span></div><div class="brandline">SCHOOLCARE <b>LK</b></div><p class="loader-sub" data-i="loadingTag">පුංචි යාළුවන්ට සෞඛ්‍ය සතුටින්</p><div class="loader-bar"><div id="loadingProgress"></div></div><div class="loader-bottom"><span id="loadingText" data-i="loading">සූදානම් වෙමින්...</span><b id="loadingPercent">0%</b></div><div class="loader-foot">A FRIENDLY HEALTH SPACE FOR KIDS</div></div></section>
+
+  <script src="js/loader.js"></script>
+
+  <!-- 2. Language Selection Screen -->
+<section id="languageScreen" class="screen language-screen hidden">
+  <div class="shell language-shell">
+    <div class="lang-ambient-glow"></div>
+    <div class="top-brand"><span class="brand-mark">✚</span><div><strong>SchoolCare <em>LK</em></strong><small>YOUR HEALTH, YOUR FRIENDS</small></div></div>
+    <div class="eyebrow">STEP 01 · LANGUAGE</div>
+    <h1 data-i="chooseLang">Choose your language</h1>
+    <p class="muted" data-i="langHint">ඔබට පහසු භාෂාව තෝරන්න. ඉදිරියේදී සියල්ල ඒ භාෂාවෙන් පෙන්වනු ඇත.</p>
+    <div class="language-grid">
+      <button class="language-card" data-lang="si" type="button">
+        <div class="lang-card-top">
+          <span class="flag">🇱🇰</span>
+          <span class="lang-pill">සිංහල</span>
+        </div>
+        <div class="lang-card-body">
+          <span class="lang-name">සිංහල</span>
+          <span class="lang-sub">Sinhala · ශ්‍රී ලංකා</span>
+        </div>
+        <span class="lang-arrow">↗</span>
+      </button>
+      <button class="language-card" data-lang="en" type="button">
+        <div class="lang-card-top">
+          <span class="flag">🇬🇧</span>
+          <span class="lang-pill">EN</span>
+        </div>
+        <div class="lang-card-body">
+          <span class="lang-name">English</span>
+          <span class="lang-sub">International English</span>
+        </div>
+        <span class="lang-arrow">↗</span>
+      </button>
+      <button class="language-card" data-lang="ta" type="button">
+        <div class="lang-card-top">
+          <span class="flag">🇱🇰</span>
+          <span class="lang-pill">தமிழ்</span>
+        </div>
+        <div class="lang-card-body">
+          <span class="lang-name">தமிழ்</span>
+          <span class="lang-sub">Tamil · தமிழ் மொழி</span>
+        </div>
+        <span class="lang-arrow">↗</span>
+      </button>
+    </div>
+    <div class="language-bottom"><span class="tiny-shield">◇</span><span data-i="languagePrivacy">ඔබේ භාෂා තේරීම මේ browser එක තුළ පමණයි.</span></div>
+  </div>
+</section>
+
+
+
+  <!-- 2.5 Portal Selection Screen (Student Portal & Health Officer / PHI Portal) -->
+<section id="portalSelectScreen" class="screen portal-select-screen hidden">
+  <div class="portal-bg-orbs" aria-hidden="true">
+    <span class="portal-orb orb-cyan"></span>
+    <span class="portal-orb orb-violet"></span>
+    <span class="portal-orb orb-emerald"></span>
+  </div>
+  <div class="shell portal-shell">
+    <div class="top-brand"><span class="brand-mark">✚</span><div><strong>SchoolCare <em>LK</em></strong><small>YOUR HEALTH, YOUR FRIENDS</small></div></div>
+    <div class="eyebrow" data-i="stepPortal">STEP 02 · CHOOSE YOUR PORTAL</div>
+    <h1 data-i="portalTitle">ඔබ පිවිසෙන්නේ කුමන අංශයෙන්ද?</h1>
+    <p class="muted" data-i="portalHint">ඔබට අදාළ Portal කාඩ්පත තෝරා Login හෝ Register වෙන්න.</p>
+
+    <div class="portal-cards-grid">
+      <!-- Student Portal Card -->
+      <article class="portal-choice-card student-portal-card">
+        <div class="portal-card-glow"></div>
+        <div class="portal-card-head">
+          <div class="portal-icon-badge student-badge">🎒</div>
+          <span class="portal-role-pill">STUDENT SPACE</span>
+        </div>
+        <div class="portal-card-body">
+          <h2 data-i="studentPortalTitle">Student Portal</h2>
+          <p class="portal-card-desc" data-i="studentPortalDesc">පාසල් සිසුන් සඳහා — සෞඛ්‍ය ගැටලු ඉදිරිපත් කිරීමට Register වෙන්න, හෝ PHI ගේ Reply බැලීමට Login වෙන්න.</p>
+        </div>
+        <div class="portal-card-actions">
+          <button id="btnPortalStudentRegister" class="portal-action-primary student-btn" type="button">
+            <span data-i="portalRegisterBtn">Register (නව ලියාපදිංචිය)</span>
+            <b>→</b>
+          </button>
+          <button id="btnPortalStudentLogin" class="portal-action-secondary" type="button">
+            <span data-i="portalLoginBtn">Login (ඇතුළු වන්න)</span>
+            <b>↗</b>
+          </button>
+        </div>
+      </article>
+
+      <!-- Health Officer (PHI) Portal Card -->
+      <article class="portal-choice-card officer-portal-card">
+        <div class="portal-card-glow"></div>
+        <div class="portal-card-head">
+          <div class="portal-icon-badge officer-badge">🩺</div>
+          <span class="portal-role-pill officer-pill">OFFICIAL PHI PORTAL</span>
+        </div>
+        <div class="portal-card-body">
+          <h2 data-i="officerPortalTitle">Health Officer Portal</h2>
+          <p class="portal-card-desc" data-i="officerPortalDesc">මහජන සෞඛ්‍ය පරීක්ෂක (PHI) නිලධාරීන් සඳහා — සිසුන්ගේ සෞඛ්‍ය වාර්තා පරීක්ෂා කිරීමට Login හෝ Register වෙන්න.</p>
+        </div>
+        <div class="portal-card-actions">
+          <button id="btnPortalOfficerLogin" class="portal-action-primary officer-btn" type="button">
+            <span data-i="portalLoginBtn">Login (ඇතුළු වන්න)</span>
+            <b>→</b>
+          </button>
+          <p class="sc-login-help" data-i="officerApproval"></p>
+        </div>
+      </article>
+    </div>
+
+    <div class="portal-bottom-bar">
+      <button class="text-button" id="portalBackToLang" type="button" data-i="changeLang">← භාෂාව වෙනස් කරන්න</button>
+    </div>
+  </div>
+</section>
+
+
+  <!-- 3. Student Register & Login Screen (Admission No. & Password required in both) -->
+<section id="loginScreen" class="screen welcome-screen hidden">
+  <div class="shell welcome-card">
+    <div class="top-brand"><span class="brand-mark">✚</span><div><strong>SchoolCare <em>LK</em></strong><small>YOUR HEALTH, YOUR FRIENDS</small></div></div>
+    <div class="eyebrow" data-i="stepWelcome">STEP 02 · STUDENT REGISTER &amp; LOGIN</div>
+    <h1 data-i="welcomeTitle">අපි ඔයාව හඳුනාගමු 👋</h1>
+    <p class="muted" data-i="welcomeIntro">අලුතින් Register වෙන්න හෝ PHI ගේ Reply බලන්න Login වෙන්න (පාසල් ඇතුළත් වීමේ අංකය සහ Password අනිවාර්යයි).</p>
+
+    <div class="auth-mode-tabs" role="tablist">
+      <button data-i="registerTab" id="tabStudentRegister" class="auth-mode-tab active" type="button" role="tab" aria-selected="true" data-mode="register">Student Register (නව ලියාපදිංචිය)</button>
+      <button data-i="loginTab" id="tabStudentLogin" class="auth-mode-tab" type="button" role="tab" aria-selected="false" data-mode="login">Student Login (Reply බලන්න)</button>
+    </div>
+
+    <div class="form-grid">
+      <label class="reg-only-field"><span data-i="nameLabel">ඔයාගේ නම *</span><input id="childName" maxlength="40" autocomplete="given-name" data-ph="namePlaceholder" placeholder="නම මෙතැන ලියන්න"></label>
+      <label><span data-i="admissionLabel">පාසල් ඇතුළත් වීමේ අංකය (Admission No.) *</span><input id="childAdmission" maxlength="254" required data-ph="admissionPlaceholder" placeholder="උදා: 2024/1234 හෝ ADM-045"></label>
+      <label>
+        <span data-i="passwordLabel">මුරපදය (Password) *</span>
+        <div class="password-input-wrap">
+          <input id="childPassword" type="password" minlength="10" maxlength="128" required autocomplete="current-password" data-ph="passwordPlaceholder" placeholder="අවම අක්ෂර 10ක්">
+          <button type="button" id="toggleChildPassword" class="pwd-eye-btn" aria-label="Show or hide password" title="Show/Hide Password">👁️</button>
+        </div>
+      </label>
+      <label class="reg-only-field"><span data-i="gramaLabel">ග්‍රාම සේවා වසම *</span><input id="childGrama" maxlength="80" data-ph="gramaPlaceholder" placeholder="ග්‍රාම සේවා වසම"></label>
+      <label class="reg-only-field"><span data-i="phoneLabel">දුරකථන අංකය *</span><input id="childPhone" type="tel" maxlength="20" data-ph="phonePlaceholder" placeholder="07X XXX XXXX"></label>
+      <label class="reg-only-field"><span data-i="gradeLabel">ශ්‍රේණිය</span><select id="childGrade"><option value="" data-i="selectGrade">තෝරන්න</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option></select></label>
+    </div>
+
+    <div class="form-grid reg-only-field">
+      <label><span data-i="emailOptional">විද්‍යුත් තැපෑල (අත්‍යවශ්‍ය නොවේ)</span><input id="studentEmail" type="email" maxlength="254" autocomplete="email"></label>
+    </div>
+    <p class="sc-login-help" data-i="registrationHelp"></p>
+    <p class="sc-login-help"><button type="button" id="studentResetPassword" data-i="passwordReset">මුරපදය නැවත සකසන්න</button></p>
+    <div id="studentFormError" class="officer-status error hidden" role="alert"></div>
+    <button id="loginContinue" class="primary-btn" type="button"><span id="authSubmitLabel" data-i="continue">Register &amp; Continue</span><b>→</b></button>
+    <p class="privacy" data-i="privacy">තොරතුරු Firebase Firestore වෙත සුරැකේ.</p>
+    <div class="login-bottom-links">
+      <button class="text-button" id="backToPortalSelect" type="button" data-i="backToPortal">← Portal තේරීමට ආපසු යන්න</button>
+      <button class="text-button" id="changeLanguage" type="button" data-i="changeLang">← භාෂාව වෙනස් කරන්න</button>
+    </div>
+  </div>
+</section>
+
+
+  <!-- 4. Welcome Screen (Shown after Student Register) -->
+<section id="welcomeScreen" class="screen welcome-screen hidden"><div class="shell welcome-card"><button class="kid-back" type="button" data-chat-home data-i="kidHome">Home</button><div class="top-brand"><span class="brand-mark">✚</span><div><strong>SchoolCare <em>LK</em></strong><small>YOUR HEALTH, YOUR FRIENDS</small></div></div><div class="kid-welcome-buddy" data-care-buddy></div><div class="eyebrow" data-i="stepHello">STEP 03 · LET'S TALK</div><h1 class="welcome-title"><span data-i="hi">Hi</span>, <span id="welcomeName">friend</span>! 👋</h1><p class="welcome-text" data-i="welcomeTalk">අපි Sutin සහ Matin. ඔයාගේ සෞඛ්‍යය ගැන පුංචි කතාබහක් කරමු.</p><div class="info-panel"><span>✦</span><p data-i="welcomeNote">අපි ප්‍රශ්න එකින් එක අහන්නම්. ඔයාට පහසු විදිහට උත්තර දෙන්න.</p></div><button id="continueWelcome" class="primary-btn"><span data-i="letsTalk">කතා කරමු</span><b>→</b></button></div></section>
+
+
+  <!-- 5. Guided chat with animated helper -->
+<section id="chatScreen" class="chat-screen hidden">
+  <header class="chat-header">
+    <div class="top-brand"><span class="brand-mark">✚</span><div><strong>SchoolCare <em>LK</em></strong><small id="chatCharacter" data-i="kidGuide">SchoolCare යාළුවා</small></div></div>
+    <div class="header-actions"><button id="chatDashboardBtn" class="header-cards-btn" type="button" data-i="home">මුල් පිටුව</button><button id="headerCardsBtn" class="header-cards-btn" type="button"><span data-i="goToCardsShort">Cards වෙත යන්න</span> ↗</button><button id="restartBtn" class="header-cards-btn" type="button" data-i="kidHome">Home</button></div>
+  </header>
+
+  <div class="progress-wrap">
+    <div class="progress-label"><span data-i="progress">Conversation progress</span><b id="progressLabel">0%</b></div>
+    <div class="progress-track" role="progressbar" aria-label="Conversation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="chatProgress"></div></div>
+  </div>
+
+  <div class="chat-body-layout">
+    <!-- Animated SchoolCare companion -->
+    <div id="ladyDoctorStage" class="lady-doctor-stage" aria-live="polite">
+      <div id="ladyDoctorAvatar" class="lady-doctor-avatar" data-care-buddy></div>
+
+      <div class="lady-doctor-info">
+        <div class="lady-doctor-top">
+          <strong id="ladyDoctorName" data-i="kidGuide">SchoolCare යාළුවා</strong>
+          <span id="ladyDoctorStatus" class="lady-doctor-status">සවන් දෙමින් සිටී</span>
+        </div>
+        <p id="ladyDoctorCaption" class="lady-doctor-caption">ආයුබෝවන්! ඔයාගේ ගැටලුව ගැන මම සවන් දෙන්නම්.</p>
+        <div class="lady-doctor-controls">
+          <button id="toggleVoiceBtn" class="doc-mini-btn active" type="button" aria-pressed="true">🔊 Sinhala Voice: ON</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Side Chat Messages -->
+    <div class="chat-conversation-col">
+      <main id="chatMessages" class="chat-messages" aria-live="polite" aria-atomic="true"></main>
+      <div id="answerArea" class="answer-area"></div>
+    </div>
+  </div>
+
+  <div id="voiceNotice" class="voice-notice hidden" role="status"></div>
+  <details class="kid-chat-note"><summary data-i="safetyTitle">Important</summary><p data-i="chatSafety"></p></details>
+  <footer class="chat-footer"><span>✦</span><span data-i="footerEncourage">ඔයාගේ උත්තර වැදගත්.</span></footer>
+</section>
+
+
+  <!-- 6. Health Categories Screen -->
+<section id="categoryScreen" class="screen cards-screen hidden"><div class="shell category-shell">
+  <button class="kid-back" type="button" data-chat-home data-i="kidHome">Home</button>
+  <div class="top-brand"><span class="brand-mark">✚</span><div><strong>SchoolCare <em>LK</em></strong><small data-i="kidGuide">SchoolCare guide</small></div></div>
+  <h1 data-i="chooseTopic">සෞඛ්‍ය ගැටලුව තෝරන්න</h1><p class="muted" data-i="categorySub"></p>
+  <form id="chatTopicForm" class="kid-topic-form"><label for="chatCategorySelect" data-i="category">Category</label><select id="chatCategorySelect" required></select><button class="primary-btn" type="submit" data-i="continue">Continue</button></form>
+  <div class="safety-note"><b data-i="safetyTitle">වැදගත්</b><span data-i="safety"></span></div>
+</div></section>
+
+
+  <!-- 7. Finish & Summary Screen -->
+<section id="finishScreen" class="screen finish-screen hidden"><div class="shell finish-card"><div class="kid-welcome-buddy" data-care-buddy></div><div class="finish-icon">✦</div><h1 id="finishTitle" data-i="kidSaving">Sending your request…</h1><p id="finishSendingText" class="officer-sending-banner" role="status">අපි මේ තොරතුරු Health Officer ට දැන් send කරනවා...</p><button id="retryChatSave" type="button" class="primary-btn hidden" data-i="retry">නැවත උත්සාහ කරන්න</button><p id="finishMessage"></p><div id="finishSummary" class="finish-summary"></div><div class="finish-notice"><b data-i="remember">💙 මතක තියාගන්න</b><p data-i="healthReminder">සෞඛ්‍ය ගැටලුවක් තිබේ නම් විශ්වාසවන්ත වැඩිහිටියෙකුට හෝ වෛද්‍යවරයෙකුට කියන්න.</p></div><button id="finishRestart" class="primary-btn"><span data-i="kidHome">මගේ මුල් පිටුවට</span><b>⌂</b></button></div></section>
+
+
+  <!-- 8. Student Reply Screen (Shown ONLY when Student Logs In — displays ONLY PHI replies for this student) -->
+<section id="studentReplyScreen" class="screen reply-screen hidden">
+  <div class="shell reply-card">
+    <div class="top-brand"><span class="brand-mark">✚</span><div><strong>SchoolCare <em>LK</em></strong><small>PHI STUDENT REPLY</small></div></div>
+    <div class="reply-header-row">
+      <div>
+        <div class="eyebrow">PHI REPLY INBOX</div>
+        <h1 style="margin:4px 0 0;font-size:clamp(22px,3.6vw,30px);">ඔබ වෙනුවෙන් PHI එවූ Reply</h1>
+      </div>
+      <span id="replyStudentBadge" class="reply-student-pill">Admission No: -</span>
+    </div>
+
+    <div id="studentReplyList" class="reply-list"></div>
+
+    <div class="reply-actions-row">
+      <button id="refreshStudentRepliesBtn" class="secondary-ghost-btn" type="button">↻ Refresh Replies</button>
+      <button id="replyBackToLoginBtn" class="primary-btn" type="button"><span>← Student Login / Register වෙත</span><b>→</b></button>
+    </div>
+  </div>
+</section>
+
+
+  <!-- 9. Hidden Health Officer (PHI) Portal Modal (Ctrl+Alt+L / Ctrl+Alt+R) -->
+<div id="healthOfficerModal" class="officer-modal hidden" role="dialog" aria-modal="true" aria-labelledby="officerModalTitle">
+  <div id="officerModalCard" class="officer-modal-card">
+    <div class="officer-modal-head">
+      <div>
+        <span class="officer-badge">SchoolCare LK</span>
+        <h2 id="officerModalTitle" data-i="officerPortalTitle">Health Officer Portal</h2>
+      </div>
+      <button id="closeOfficerModal" class="officer-close-btn" type="button" aria-label="Close">✕</button>
+    </div>
+
+    <div id="officerAuthWrap">
+      <form id="officerLoginForm" class="officer-form">
+        <label>
+          <span data-i="email">විද්‍යුත් තැපෑල</span>
+          <input id="officerLoginId" type="email" autocomplete="username" required>
+        </label>
+        <label>
+          <span data-i="passwordLabel">මුරපදය</span>
+          <input id="officerLoginPass" type="password" data-ph="passwordLabel" autocomplete="current-password" required>
+        </label>
+        <button type="submit" class="primary-btn officer-submit-btn"><span data-i="loginAction">පිවිසෙන්න</span><b>→</b></button>
+      </form>
+
+    </div>
+
+    <div id="officerStatusMsg" class="officer-status hidden"></div>
+
+    <p class="officer-hint" data-i="officerApproval"></p>
+  </div>
+</div>
+
+
+
+<section id="workspaceScreen" class="hidden">
+ <header class="sc-header"><div class="sc-brand"><strong>SchoolCare <span class="brand-lk">LK</span></strong><small data-i="schoolWellbeing">පාසල් සෞඛ්‍ය හා යහපැවැත්ම</small></div>
+ <div class="sc-header-actions"><div class="sc-identity"><strong id="workspaceName"></strong><span id="workspaceRole"></span></div><button id="workspaceNotifications" type="button"></button><span id="notificationCount" class="sc-badge" aria-live="polite">0</span><button id="workspaceLanguage" type="button"></button><button id="workspaceLogout" type="button"></button></div></header>
+ <div class="sc-layout"><nav id="workspaceNav" class="sc-nav" aria-label="SchoolCare"></nav><main class="sc-main"><div id="workspaceAlert" class="sc-alert" role="alert" hidden></div><div id="workspaceContent"></div></main></div>
+</section>
+<dialog id="workspaceDialog" aria-label="SchoolCare"></dialog>
+
+  <!-- Modular JavaScript Files -->
+  <script src="js/firebase-config.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/translations.js"></script>
+  <script src="js/translations-workspace.js"></script>
+  <script src="js/translations-student.js"></script>
+  <script src="js/health-topics.js"></script>
+  <script src="js/voice-clips.js"></script>
+  <script src="js/student-helper.js"></script>
+  <script src="js/voice-doctor.js"></script>
+  <script src="js/auth-service.js"></script>
+  <script src="js/student-flow.js"></script>
+  <script src="js/officer-portal.js"></script>
+  <script src="js/student-dashboard.js"></script>
+  <script src="js/workspace.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,203 @@
+.officer-modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(24,11,13,.75);backdrop-filter:blur(10px)}
+.officer-modal-card{width:min(100%,520px);max-height:90vh;overflow-y:auto;border:1px solid var(--line);border-radius:24px;background:var(--panel);box-shadow:0 24px 70px rgba(0,0,0,0.6);padding:24px;color:var(--text)}
+.officer-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.officer-badge{display:inline-block;font-size:10px;letter-spacing:.14em;font-weight:900;color:var(--accent);background:var(--card);border:1px solid var(--accent);border-radius:99px;padding:5px 10px;margin-bottom:6px}
+.officer-modal-head h2{margin:0;font-size:21px;font-weight:900}
+.officer-close-btn{width:36px;height:36px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--accent);font-size:16px;font-weight:800;flex-shrink:0}
+.officer-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.officer-tab{padding:11px 12px;border-radius:13px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-weight:800;font-size:13px;transition:.2s}
+.officer-tab.active{background:var(--brand);border-color:var(--accent);color:var(--text)}
+.officer-form{display:grid;gap:12px}
+.officer-form label{display:grid;gap:6px;font-size:12px;font-weight:800;color:var(--text)}
+.officer-form input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);outline-color:var(--accent)}
+.officer-form input:focus{border-color:var(--accent)}
+.officer-submit-btn{margin-top:4px;justify-content:center;gap:10px;padding:13px 16px}
+.officer-status{margin-top:12px;padding:10px 13px;border-radius:12px;font-size:12px;font-weight:700;line-height:1.5;background:var(--card);border:1px solid var(--line);color:var(--text)}
+.officer-status.error{background:var(--error-bg);border-color:var(--error-line);color:var(--error-text)}
+.officer-session{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:12px}
+.officer-session-top{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);padding:12px 14px;border-radius:14px;border:1px solid var(--line)}
+.officer-session-top p{margin:3px 0 0;font-size:11px;color:var(--muted)}
+.officer-logout-btn{padding:8px 12px;border-radius:10px;border:1px solid var(--error-line);background:var(--error-bg);color:var(--error-text);font-size:12px;font-weight:800}
+.officer-records-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.officer-records-head{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:var(--accent);margin-bottom:8px}
+.officer-records-list{display:grid;gap:8px;max-height:180px;overflow-y:auto;font-size:12px;color:var(--text)}
+.officer-record-item{padding:9px 11px;border-radius:10px;background:var(--card);border:1px solid var(--line);line-height:1.5}
+.officer-hint{margin:14px 0 0;font-size:11px;color:var(--muted);text-align:center}
+
+.officer-sending-banner{margin:10px auto 14px;padding:10px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--accent);font-weight:800;font-size:14px}
+.officer-modal-card.official-wide{width:min(100%,860px)}
+.officer-official{margin-top:14px;display:grid;gap:14px}
+.officer-official-tag{display:inline-block;font-size:10px;letter-spacing:.12em;font-weight:900;color:var(--accent);margin-bottom:4px}
+.officer-toolbar-actions{display:flex;flex-wrap:wrap;gap:8px}
+.officer-action-btn{padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:12px;font-weight:800}
+.officer-action-btn.pdf{border-color:var(--line);background:var(--brand);color:var(--text)}
+.officer-record-card{padding:13px 15px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:grid;gap:8px}
+.officer-record-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.officer-record-meta{font-size:12px;color:var(--text);line-height:1.6}
+.officer-record-answers{font-size:12px;color:var(--text);background:var(--card);padding:9px 11px;border-radius:10px;border:1px solid var(--line);line-height:1.6}
+.officer-delete-btn{padding:6px 11px;border-radius:9px;border:1px solid var(--error-line);background:var(--error-bg);color:var(--error-text);font-size:11px;font-weight:800}
+@media print{
+  body *{visibility:hidden}
+  #officerOfficialPanel, #officerOfficialPanel *{visibility:visible}
+  #officerOfficialPanel{position:fixed;inset:0;background:#fff;color:#000;padding:20px}
+  .officer-delete-btn, .officer-toolbar-actions, #officerRefreshBtn, #officerPdfBtn, #officerLogoutBtn{display:none!important}
+  .officer-record-card, .officer-record-answers{background:#fff;color:#000;border:1px solid #999}
+}
+
+
+
+/* Official Health Officer Interface - shared school crest palette */
+.officer-modal-card.official-wide {
+  width: min(100%, 880px);
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 70px rgba(0,0,0,0.55);
+}
+.officer-modal-card.official-wide .officer-modal-head {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.officer-modal-card.official-wide .officer-modal-head h2 {
+  color: var(--text);
+}
+.officer-modal-card.official-wide .officer-badge {
+  background: var(--card);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.officer-modal-card.official-wide .officer-close-btn {
+  background: var(--card);
+  color: var(--text);
+  border-color: var(--line);
+}
+.officer-modal-card.official-wide .officer-official {
+  background: var(--card);
+  color: var(--text);
+  margin-top: 12px;
+  display: grid;
+  gap: 14px;
+}
+.officer-modal-card.official-wide .officer-session-top {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+.officer-modal-card.official-wide .officer-session-top strong {
+  color: var(--text);
+  font-size: 16px;
+}
+.officer-modal-card.official-wide .officer-session-top p {
+  color: var(--text);
+  font-size: 12px;
+}
+.officer-modal-card.official-wide .officer-official-tag {
+  background: var(--card);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+.officer-modal-card.official-wide .officer-action-btn {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+.officer-modal-card.official-wide .officer-action-btn:hover {
+  background: var(--card);
+}
+.officer-modal-card.official-wide .officer-action-btn.pdf {
+  background: var(--brand);
+  color: var(--text);
+  border-color: var(--line);
+}
+.officer-modal-card.official-wide .officer-logout-btn {
+  background: var(--error-bg);
+  color: var(--error-text);
+  border: 1px solid var(--error-line);
+}
+.officer-modal-card.official-wide .officer-records-box {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+}
+.officer-modal-card.official-wide .officer-records-head {
+  color: var(--text);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+.officer-modal-card.official-wide .officer-records-list {
+  max-height: 360px;
+  overflow-y: auto;
+  display: grid;
+  gap: 10px;
+  color: var(--text);
+}
+.officer-modal-card.official-wide .officer-record-card {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 13px 15px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+.officer-modal-card.official-wide .officer-record-top strong {
+  color: var(--text);
+}
+.officer-modal-card.official-wide .officer-record-meta {
+  color: var(--text);
+}
+.officer-modal-card.official-wide .officer-record-meta strong {
+  color: var(--text);
+}
+.officer-modal-card.official-wide .officer-record-answers {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+.officer-modal-card.official-wide .officer-delete-btn {
+  background: var(--error-bg);
+  color: var(--error-text);
+  border: 1px solid var(--error-line);
+}
+.officer-modal-card.official-wide .officer-hint {
+  color: var(--text);
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+
+
+/* Live Real-Time PHI Notification Controls & Alert Banner */
+.officer-new-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 900;
+  background: var(--notice-bg);
+  color: var(--notice-text);
+  border: 1px solid var(--notice-line);
+}
+.officer-action-btn.notif-btn.active-alert {
+  background: var(--card);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.officer-live-banner {
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.officer-live-banner strong {
+  color: var(--muted);
+}

@@ -1,0 +1,42 @@
+<!-- Reference fragment mirrored from index.html; not loaded at runtime. -->
+<section id="loginScreen" class="screen welcome-screen hidden">
+  <div class="shell welcome-card">
+    <div class="top-brand"><span class="brand-mark">✚</span><div><strong>SchoolCare <em>LK</em></strong><small>YOUR HEALTH, YOUR FRIENDS</small></div></div>
+    <div class="eyebrow" data-i="stepWelcome">STEP 02 · STUDENT REGISTER &amp; LOGIN</div>
+    <h1 data-i="welcomeTitle">අපි ඔයාව හඳුනාගමු 👋</h1>
+    <p class="muted" data-i="welcomeIntro">අලුතින් Register වෙන්න හෝ PHI ගේ Reply බලන්න Login වෙන්න (පාසල් ඇතුළත් වීමේ අංකය සහ Password අනිවාර්යයි).</p>
+
+    <div class="auth-mode-tabs" role="tablist">
+      <button data-i="registerTab" id="tabStudentRegister" class="auth-mode-tab active" type="button" role="tab" aria-selected="true" data-mode="register">Student Register (නව ලියාපදිංචිය)</button>
+      <button data-i="loginTab" id="tabStudentLogin" class="auth-mode-tab" type="button" role="tab" aria-selected="false" data-mode="login">Student Login (Reply බලන්න)</button>
+    </div>
+
+    <div class="form-grid">
+      <label class="reg-only-field"><span data-i="nameLabel">ඔයාගේ නම *</span><input id="childName" maxlength="40" autocomplete="given-name" data-ph="namePlaceholder" placeholder="නම මෙතැන ලියන්න"></label>
+      <label><span data-i="admissionLabel">පාසල් ඇතුළත් වීමේ අංකය (Admission No.) *</span><input id="childAdmission" maxlength="254" required data-ph="admissionPlaceholder" placeholder="උදා: 2024/1234 හෝ ADM-045"></label>
+      <label>
+        <span data-i="passwordLabel">මුරපදය (Password) *</span>
+        <div class="password-input-wrap">
+          <input id="childPassword" type="password" minlength="10" maxlength="128" required autocomplete="current-password" data-ph="passwordPlaceholder" placeholder="අවම අක්ෂර 10ක්">
+          <button type="button" id="toggleChildPassword" class="pwd-eye-btn" aria-label="Show or hide password" title="Show/Hide Password">👁️</button>
+        </div>
+      </label>
+      <label class="reg-only-field"><span data-i="gramaLabel">ග්‍රාම සේවා වසම *</span><input id="childGrama" maxlength="80" data-ph="gramaPlaceholder" placeholder="ග්‍රාම සේවා වසම"></label>
+      <label class="reg-only-field"><span data-i="phoneLabel">දුරකථන අංකය *</span><input id="childPhone" type="tel" maxlength="20" data-ph="phonePlaceholder" placeholder="07X XXX XXXX"></label>
+      <label class="reg-only-field"><span data-i="gradeLabel">ශ්‍රේණිය</span><select id="childGrade"><option value="" data-i="selectGrade">තෝරන්න</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option></select></label>
+    </div>
+
+    <div class="form-grid reg-only-field">
+      <label><span data-i="emailOptional">විද්‍යුත් තැපෑල (අත්‍යවශ්‍ය නොවේ)</span><input id="studentEmail" type="email" maxlength="254" autocomplete="email"></label>
+    </div>
+    <p class="sc-login-help" data-i="registrationHelp"></p>
+    <p class="sc-login-help"><button type="button" id="studentResetPassword" data-i="passwordReset">මුරපදය නැවත සකසන්න</button></p>
+    <div id="studentFormError" class="officer-status error hidden" role="alert"></div>
+    <button id="loginContinue" class="primary-btn" type="button"><span id="authSubmitLabel" data-i="continue">Register &amp; Continue</span><b>→</b></button>
+    <p class="privacy" data-i="privacy">තොරතුරු Firebase Firestore වෙත සුරැකේ.</p>
+    <div class="login-bottom-links">
+      <button class="text-button" id="backToPortalSelect" type="button" data-i="backToPortal">← Portal තේරීමට ආපසු යන්න</button>
+      <button class="text-button" id="changeLanguage" type="button" data-i="changeLang">← භාෂාව වෙනස් කරන්න</button>
+    </div>
+  </div>
+</section>

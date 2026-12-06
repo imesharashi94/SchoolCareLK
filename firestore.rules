@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function me() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function active() { return request.auth != null && me().active == true && request.auth.token.auth_time >= me().get('authNotBefore', 0); }
+    function admin() { return active() && me().role == 'admin'; }
+    function scope(r) { return r.schoolId in me().schoolIds || r.areaId in me().areaIds; }
+    function canRead(r) {
+      return active() && r.schemaVersion == 2 &&
+        ((me().role == 'student' && r.ownerUid == request.auth.uid) ||
+          (scope(r) && (
+            (r.type == 'physical' && (me().role == 'moh' || (me().role in ['phi','phm'] && r.assignedOfficerUid == request.auth.uid))) ||
+            (r.type == 'emotional' && me().role in ['moh','phm','phi'] && me().wellbeingAuthorized == true && r.assignedOfficerUid == request.auth.uid) ||
+            (r.type == 'safeguarding' && me().role == 'cpo' && r.assignedOfficerUid == request.auth.uid)
+          )));
+    }
+    match /users/{uid} { allow get: if active() && (request.auth.uid == uid || admin()); allow list: if admin(); allow write: if false; }
+    match /schools/{id} { allow read: if active(); allow write: if false; }
+    match /{collection}/{id} {
+      allow read: if collection in ['student_health_submissions','wellbeing_requests','safeguarding_requests'] && canRead(resource.data);
+      allow write: if false;
+      match /{subcollection}/{item} {
+        allow read: if collection in ['student_health_submissions','wellbeing_requests','safeguarding_requests'] && subcollection in ['messages','activity'] && canRead(get(/databases/$(database)/documents/$(collection)/$(id)).data);
+        allow write: if false;
+      }
+    }
+    match /notifications/{uid}/items/{id} { allow read: if active() && request.auth.uid == uid; allow write: if false; }
+    match /admin_audit_logs/{id} { allow read: if admin(); allow write: if false; }
+    // Legacy password-bearing collections, enrollment codes and internal configuration are backend-only.
+    match /{path=**} { allow read, write: if false; }
+  }
+}

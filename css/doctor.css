@@ -1,0 +1,61 @@
+
+/* Large Side Lady Doctor Stage (Dr. Nethmi) */
+.chat-body-layout{flex:1;min-height:0;display:grid;grid-template-columns:280px 1fr;gap:0;overflow:hidden}
+.lady-doctor-stage{background:var(--panel);border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+.lady-doctor-avatar{width:190px;height:215px;border-radius:26px;display:grid;place-items:center;background:var(--card);border:2px solid var(--line);box-shadow:0 0 28px var(--brand-glow);transition:transform .25s ease,box-shadow .25s ease;overflow:hidden}
+.lady-doctor-stage.speaking .lady-doctor-avatar,
+.lady-doctor-stage.is-speaking .lady-doctor-avatar{box-shadow:0 0 38px var(--brand-glow);border-color:var(--line)}
+
+/* SVG Animations: Blinking, Head Tilt, Arms Moving, Mouth Talking */
+.doc-eyes{transform-origin:110px 88px;animation:docBlink 4s infinite}
+@keyframes docBlink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(0.1)}}
+
+.doc-arm-left{transform-origin:65px 160px;animation:armIdleLeft 3.4s ease-in-out infinite}
+.doc-arm-right{transform-origin:155px 160px;animation:armWaveRight 2.6s ease-in-out infinite}
+@keyframes armIdleLeft{0%,100%{transform:rotate(0deg)}50%{transform:rotate(5deg)}}
+@keyframes armWaveRight{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-11deg)}}
+
+.doc-head-group{transform-origin:110px 130px;animation:docHeadIdle 3.8s ease-in-out infinite}
+@keyframes docHeadIdle{0%,100%{transform:rotate(0deg)}50%{transform:rotate(1.2deg)}}
+
+#docMouthOpen{display:none}
+.lady-doctor-stage.speaking #docMouthClosed,
+.lady-doctor-stage.is-speaking #docMouthClosed{display:none}
+.lady-doctor-stage.speaking #docMouthOpen,
+.lady-doctor-stage.is-speaking #docMouthOpen{display:block;transform-origin:110px 114px;animation:mouthTalk .26s infinite alternate ease-in-out}
+
+.lady-doctor-stage.speaking .doc-arm-right,
+.lady-doctor-stage.is-speaking .doc-arm-right{animation:armTalkRight .55s infinite alternate ease-in-out}
+.lady-doctor-stage.speaking .doc-arm-left,
+.lady-doctor-stage.is-speaking .doc-arm-left{animation:armTalkLeft .7s infinite alternate ease-in-out}
+.lady-doctor-stage.speaking .doc-head-group,
+.lady-doctor-stage.is-speaking .doc-head-group{animation:docHeadSpeak .9s infinite alternate ease-in-out}
+
+@keyframes mouthTalk{
+  0%{transform:scaleY(0.35) scaleX(0.9)}
+  50%{transform:scaleY(1.35) scaleX(1.1)}
+  100%{transform:scaleY(0.75) scaleX(1.0)}
+}
+@keyframes armTalkRight{0%{transform:rotate(-4deg)}100%{transform:rotate(-18deg)}}
+@keyframes armTalkLeft{0%{transform:rotate(0deg)}100%{transform:rotate(8deg)}}
+@keyframes docHeadSpeak{0%{transform:rotate(-1.8deg)}100%{transform:rotate(1.8deg)}}
+
+.lady-doctor-info{display:flex;flex-direction:column;gap:8px;width:100%}
+.lady-doctor-top{display:flex;flex-direction:column;align-items:center;gap:6px}
+.lady-doctor-top strong{font-size:15px;color:var(--text);font-weight:900}
+.lady-doctor-status{font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--card);color:var(--accent);border:1px solid var(--line)}
+.lady-doctor-stage.speaking .lady-doctor-status,
+.lady-doctor-stage.is-speaking .lady-doctor-status{background:var(--panel);color:var(--text);border-color:var(--line)}
+.lady-doctor-caption{margin:0;font-size:12px;line-height:1.65;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.lady-doctor-controls{display:flex;justify-content:center;gap:8px;margin-top:2px}
+.doc-mini-btn{border:1px solid var(--line);background:var(--card);color:var(--accent);border-radius:11px;padding:7px 12px;font-size:11px;font-weight:800}
+.doc-mini-btn.active{background:var(--brand);color:var(--text);border-color:var(--accent)}
+.chat-conversation-col{display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden}
+@media(max-width:820px){
+  .chat-body-layout{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .lady-doctor-stage{flex-direction:row;align-items:center;justify-content:flex-start;text-align:left;padding:10px 14px;border-right:0;border-bottom:1px solid var(--line);gap:12px}
+  .lady-doctor-avatar{width:96px;height:110px;border-radius:18px;flex-shrink:0}
+  .lady-doctor-avatar svg{width:88px;height:102px}
+  .lady-doctor-top{align-items:flex-start;gap:4px}
+  .lady-doctor-caption{display:none}
+}

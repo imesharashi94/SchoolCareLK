@@ -1,0 +1,31 @@
+<!-- Reference fragment mirrored from index.html; not loaded at runtime. -->
+<div id="healthOfficerModal" class="officer-modal hidden" role="dialog" aria-modal="true" aria-labelledby="officerModalTitle">
+  <div id="officerModalCard" class="officer-modal-card">
+    <div class="officer-modal-head">
+      <div>
+        <span class="officer-badge">SchoolCare LK</span>
+        <h2 id="officerModalTitle" data-i="officerPortalTitle">Health Officer Portal</h2>
+      </div>
+      <button id="closeOfficerModal" class="officer-close-btn" type="button" aria-label="Close">✕</button>
+    </div>
+
+    <div id="officerAuthWrap">
+      <form id="officerLoginForm" class="officer-form">
+        <label>
+          <span data-i="email">විද්‍යුත් තැපෑල</span>
+          <input id="officerLoginId" type="email" autocomplete="username" required>
+        </label>
+        <label>
+          <span data-i="passwordLabel">මුරපදය</span>
+          <input id="officerLoginPass" type="password" data-ph="passwordLabel" autocomplete="current-password" required>
+        </label>
+        <button type="submit" class="primary-btn officer-submit-btn"><span data-i="loginAction">පිවිසෙන්න</span><b>→</b></button>
+      </form>
+
+    </div>
+
+    <div id="officerStatusMsg" class="officer-status hidden"></div>
+
+    <p class="officer-hint" data-i="officerApproval"></p>
+  </div>
+</div>
